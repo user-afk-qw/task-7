@@ -1,0 +1,436 @@
+/* Reset и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Шапка */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+header p {
+    color: #7f8c8d;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.instructions {
+    background: #e8f4fc;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #2980b9;
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+/* Основной контент */
+main {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+/* Контейнер галереи */
+.gallery-container {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+/* Слайдер */
+.gallery-slider {
+    margin: 0 60px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.gallery-slider .slide {
+    padding: 15px;
+    outline: none;
+}
+
+.gallery-slider .slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    display: block;
+}
+
+.gallery-slider .slide img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.slide-caption {
+    text-align: center;
+    margin-top: 12px;
+    color: #555;
+    font-size: 0.95rem;
+    padding: 8px;
+    background: #f9f9f9;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Стрелки навигации */
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.slider-arrow {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+.slider-arrow:hover {
+    background: linear-gradient(135deg, #2980b9, #1c5a7a);
+    transform: scale(1.15);
+    box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+}
+
+.slider-arrow:active {
+    transform: scale(0.95);
+}
+
+.slider-arrow:focus {
+    outline: 3px solid #3498db;
+    outline-offset: 3px;
+}
+
+/* Пейджер */
+.pager-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 35px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pager-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #ddd;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.pager-dot:hover {
+    background-color: #95a5a6;
+    transform: scale(1.3);
+}
+
+.pager-dot.active {
+    background-color: #3498db;
+    transform: scale(1.4);
+    border-color: #2980b9;
+}
+
+.pager-dot:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+.pager-info {
+    margin-left: 25px;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    background: #f0f7ff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Информационная секция */
+.info-section {
+    background: #f8fafc;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 40px;
+    border: 1px solid #eef2f7;
+}
+
+.info-section h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 1.9rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature i {
+    font-size: 2.5rem;
+    color: #3498db;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.feature h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.feature-value {
+    color: #e74c3c;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-top: 5px;
+}
+
+/* Подвал */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #7f8c8d;
+    font-size: 1rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+footer p {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.tech-info {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    color: #95a5a6;
+    font-size: 0.9rem;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 95%;
+    }
+}
+
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 2.3rem;
+    }
+    
+    .gallery-slider {
+        margin: 0 50px;
+    }
+    
+    .gallery-slider .slide img {
+        height: 350px;
+    }
+    
+    .slider-arrow {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    header {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    main {
+        padding: 20px;
+    }
+    
+    .gallery-slider {
+        margin: 0 45px;
+    }
+    
+    .gallery-slider .slide img {
+        height: 300px;
+    }
+    
+    .slider-arrow {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .feature {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+    
+    .gallery-slider {
+        margin: 0 40px;
+    }
+    
+    .gallery-slider .slide img {
+        height: 250px;
+    }
+    
+    .slider-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .pager-container {
+        gap: 10px;
+    }
+    
+    .pager-info {
+        font-size: 1rem;
+        margin-left: 15px;
+        padding: 8px 15px;
+    }
+    
+    .slide-caption {
+        font-size: 0.85rem;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Доступность */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Загрузка */
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: #7f8c8d;
+}
+
+.loading i {
+    margin-right: 10px;
+}
